@@ -1,0 +1,20 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const authController_1 = require("../controllers/authController");
+const auth_1 = require("../validators/auth");
+const validators_1 = require("../validators");
+const auth_2 = require("../middlewares/auth");
+const authRouter = express_1.default.Router();
+authRouter.post('/register', auth_2.isLoggedOut, auth_1.validateRegisterData, validators_1.runValidation, authController_1.handleRegister);
+authRouter.post('/verify', authController_1.verifyUserAccount);
+authRouter.post('/login', auth_1.validateLoginData, validators_1.runValidation, auth_2.isLoggedOut, authController_1.handleLogin);
+authRouter.post('/logout', auth_2.isLoggedIn, authController_1.handleLogout);
+authRouter.get("/refresh-token", authController_1.handleRefreshToken);
+authRouter.post("/reset-password-request", auth_1.validateResetPasswordRequest, validators_1.runValidation, authController_1.resetPasswordRequest);
+authRouter.patch("/reset-password", auth_1.validateResetPassword, validators_1.runValidation, authController_1.resetPassword);
+authRouter.patch("/update-password/:id", auth_1.validateUpdatePassword, validators_1.runValidation, authController_1.updatePasswordById);
+exports.default = authRouter;
